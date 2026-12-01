@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796157476324,
+  "lastUpdate": 1796157668320,
   "repoUrl": "https://github.com/microsoft/garnet",
   "entries": {
     "Benchmark": [],
@@ -995373,654 +995373,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "28ee0541bca19b337146bce4a1fa66d5e435e358",
-          "message": "Scale buffer pool thread cap with live threads; release epoch on throttle (#2359)\n\n- SectorAlignedBufferPool: when more threads than\n  ConcurrencySharding.ExpectedConcurrentThreads use the pool, the\n  per-thread local byte ceiling is re-cut so the live threads' slices sum\n  to at most half the small sub-budget. The re-cut happens at power-of-two\n  thread counts when a thread's shard is created or finalized, and is\n  applied to every live shard; a thread above a lowered ceiling spills\n  down to it at its next Return that reaches it.\n- SectorAlignedBufferPool: the spill paths tolerate a concurrent Free\n  that detaches a local chain or zeroes a shard's counters.\n- DepotStripe.TryPop: returns without locking when the stripe's count,\n  published under the lock, is zero.\n- AllocatorBase.AsyncGetFromDisk: suspends the epoch while waiting for a\n  throttled device.\n- Tests and buffer-pool docs updated.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: 4783415c-ee4b-4665-9a4b-2130d7cc8830",
-          "timestamp": "2026-11-05T10:35:54-08:00",
-          "tree_id": "a3b3ba74d29d609bcb6ff31e78b13e563bd8d5b2",
-          "url": "https://github.com/microsoft/garnet/commit/28ee0541bca19b337146bce4a1fa66d5e435e358"
-        },
-        "date": 1793906070369,
-        "tool": "benchmarkdotnet",
-        "benches": [
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: AAD)",
-            "value": 61687.07624162947,
-            "unit": "ns",
-            "range": "± 422.1832377278455"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: AAD)",
-            "value": 14403.583068847656,
-            "unit": "ns",
-            "range": "± 96.8460060206332"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: AAD)",
-            "value": 36352.55784254808,
-            "unit": "ns",
-            "range": "± 207.01379104781668"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: AAD)",
-            "value": 62997.288411458336,
-            "unit": "ns",
-            "range": "± 922.2444073906621"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: AAD)",
-            "value": 85926.70491536458,
-            "unit": "ns",
-            "range": "± 707.8535639266528"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: AAD)",
-            "value": 53714.803873697914,
-            "unit": "ns",
-            "range": "± 652.848749391458"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: AAD)",
-            "value": 68483.23505108173,
-            "unit": "ns",
-            "range": "± 291.4759744071833"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: AAD)",
-            "value": 67516.65364583333,
-            "unit": "ns",
-            "range": "± 535.8656806414041"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: AAD)",
-            "value": 99391.39404296875,
-            "unit": "ns",
-            "range": "± 596.5804328805164"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: AAD)",
-            "value": 56228.0615234375,
-            "unit": "ns",
-            "range": "± 453.3648618919825"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: AAD)",
-            "value": 121784.66471354167,
-            "unit": "ns",
-            "range": "± 920.7817339153962"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: AAD)",
-            "value": 35192.52970377604,
-            "unit": "ns",
-            "range": "± 278.4673607462037"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: AAD)",
-            "value": 81241.57825816762,
-            "unit": "ns",
-            "range": "± 1958.9817148156565"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: AAD)",
-            "value": 80466.31422776442,
-            "unit": "ns",
-            "range": "± 928.6321472699098"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: AAD)",
-            "value": 5027.114608764648,
-            "unit": "ns",
-            "range": "± 323.02978171624966"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: AAD)",
-            "value": 39197.293294270836,
-            "unit": "ns",
-            "range": "± 288.3325506848531"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: AAD)",
-            "value": 195131.42787388392,
-            "unit": "ns",
-            "range": "± 1357.844199181046"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: AAD)",
-            "value": 25129.065348307293,
-            "unit": "ns",
-            "range": "± 198.85907244089356"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: AAD)",
-            "value": 135460.84507533483,
-            "unit": "ns",
-            "range": "± 1006.9121832102002"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: AAD)",
-            "value": 119897.42919921875,
-            "unit": "ns",
-            "range": "± 765.3144241783458"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: AAD)",
-            "value": 98395.75358072917,
-            "unit": "ns",
-            "range": "± 932.8686965257933"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: AAD)",
-            "value": 29733.77903529576,
-            "unit": "ns",
-            "range": "± 196.36715042470013"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: AAD)",
-            "value": 3376.555662888747,
-            "unit": "ns",
-            "range": "± 12.719036726294586"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: AAD)",
-            "value": 28805.094401041668,
-            "unit": "ns",
-            "range": "± 221.61789302503487"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: AAD)",
-            "value": 75254.2742047991,
-            "unit": "ns",
-            "range": "± 383.0707991867028"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: AAD)",
-            "value": 106520.03326416016,
-            "unit": "ns",
-            "range": "± 2059.3126607521385"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: ACL)",
-            "value": 62083.92822265625,
-            "unit": "ns",
-            "range": "± 510.5763547206062"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: ACL)",
-            "value": 2830.577138264974,
-            "unit": "ns",
-            "range": "± 26.793860534588827"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: ACL)",
-            "value": 4203.404998779297,
-            "unit": "ns",
-            "range": "± 37.17238526328232"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: ACL)",
-            "value": 4220.2714284261065,
-            "unit": "ns",
-            "range": "± 62.248802563544956"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: ACL)",
-            "value": 8960.294494628906,
-            "unit": "ns",
-            "range": "± 96.34110445729215"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: ACL)",
-            "value": 7998.566654750279,
-            "unit": "ns",
-            "range": "± 109.10937643597288"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: ACL)",
-            "value": 4116.259275163923,
-            "unit": "ns",
-            "range": "± 22.54287142464712"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: ACL)",
-            "value": 8157.259150913784,
-            "unit": "ns",
-            "range": "± 30.595711772477596"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: ACL)",
-            "value": 8965.513509114584,
-            "unit": "ns",
-            "range": "± 79.27627837812382"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: ACL)",
-            "value": 8781.824137369791,
-            "unit": "ns",
-            "range": "± 65.35275064625075"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: ACL)",
-            "value": 32296.227155412947,
-            "unit": "ns",
-            "range": "± 189.07151547611053"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: ACL)",
-            "value": 7149.0473066057475,
-            "unit": "ns",
-            "range": "± 37.04634800487193"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: ACL)",
-            "value": 35067.872721354164,
-            "unit": "ns",
-            "range": "± 292.6833160253358"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: ACL)",
-            "value": 35249.38273111979,
-            "unit": "ns",
-            "range": "± 245.19789767745394"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: ACL)",
-            "value": 4575.56642804827,
-            "unit": "ns",
-            "range": "± 31.0468163474545"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: ACL)",
-            "value": 4138.913065592448,
-            "unit": "ns",
-            "range": "± 40.24413941706596"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: ACL)",
-            "value": 8998.832585261418,
-            "unit": "ns",
-            "range": "± 75.27919623394688"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: ACL)",
-            "value": 3532.0749827793666,
-            "unit": "ns",
-            "range": "± 27.054793796878474"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: ACL)",
-            "value": 37722.902134486605,
-            "unit": "ns",
-            "range": "± 224.46732909387262"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: ACL)",
-            "value": 38574.94768415178,
-            "unit": "ns",
-            "range": "± 261.2740318313749"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: ACL)",
-            "value": 39556.86971028646,
-            "unit": "ns",
-            "range": "± 653.160408142421"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: ACL)",
-            "value": 7068.892008463542,
-            "unit": "ns",
-            "range": "± 77.04347914984903"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: ACL)",
-            "value": 3325.76836177281,
-            "unit": "ns",
-            "range": "± 28.924873405443694"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: ACL)",
-            "value": 3470.8876291910806,
-            "unit": "ns",
-            "range": "± 21.390844483908797"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: ACL)",
-            "value": 4189.978993733724,
-            "unit": "ns",
-            "range": "± 43.797508275132486"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: ACL)",
-            "value": 9022.466735839844,
-            "unit": "ns",
-            "range": "± 67.49413433844252"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: AOF)",
-            "value": 82715.33813476562,
-            "unit": "ns",
-            "range": "± 1110.3676843166372"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: AOF)",
-            "value": 14689.424641927084,
-            "unit": "ns",
-            "range": "± 117.94048715524164"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: AOF)",
-            "value": 35899.180908203125,
-            "unit": "ns",
-            "range": "± 469.5261846812731"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: AOF)",
-            "value": 61534.68017578125,
-            "unit": "ns",
-            "range": "± 703.1876272587726"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: AOF)",
-            "value": 101059.66609074519,
-            "unit": "ns",
-            "range": "± 617.6101025799564"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: AOF)",
-            "value": 64718.079427083336,
-            "unit": "ns",
-            "range": "± 810.0141703177637"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: AOF)",
-            "value": 67701.93246694711,
-            "unit": "ns",
-            "range": "± 611.7364258765009"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: AOF)",
-            "value": 66631.89509465144,
-            "unit": "ns",
-            "range": "± 302.80762062589065"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: AOF)",
-            "value": 162799.07552083334,
-            "unit": "ns",
-            "range": "± 1782.817845364988"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: AOF)",
-            "value": 54710.75927734375,
-            "unit": "ns",
-            "range": "± 534.6956655625778"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: AOF)",
-            "value": 160459.94954427084,
-            "unit": "ns",
-            "range": "± 2033.4051286610757"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: AOF)",
-            "value": 34705.904541015625,
-            "unit": "ns",
-            "range": "± 387.9876945315324"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: AOF)",
-            "value": 99606.5185546875,
-            "unit": "ns",
-            "range": "± 1107.6261374184667"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: AOF)",
-            "value": 99533.47330729167,
-            "unit": "ns",
-            "range": "± 1122.0073866981795"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: AOF)",
-            "value": 4575.823857234074,
-            "unit": "ns",
-            "range": "± 31.837884438448135"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: AOF)",
-            "value": 38634.18954702524,
-            "unit": "ns",
-            "range": "± 178.0119662696"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: AOF)",
-            "value": 236092.8431919643,
-            "unit": "ns",
-            "range": "± 1488.4163492425025"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: AOF)",
-            "value": 24064.61443219866,
-            "unit": "ns",
-            "range": "± 160.48764570913323"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: AOF)",
-            "value": 156732.82063802084,
-            "unit": "ns",
-            "range": "± 2518.751352041171"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: AOF)",
-            "value": 144289.7705078125,
-            "unit": "ns",
-            "range": "± 1399.1131626079289"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: AOF)",
-            "value": 116855.908203125,
-            "unit": "ns",
-            "range": "± 872.1477968427781"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: AOF)",
-            "value": 29170.7279750279,
-            "unit": "ns",
-            "range": "± 215.81651859506283"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: AOF)",
-            "value": 3350.4526011149087,
-            "unit": "ns",
-            "range": "± 34.32355967165445"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: AOF)",
-            "value": 27330.13371058873,
-            "unit": "ns",
-            "range": "± 192.86827422676055"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: AOF)",
-            "value": 74424.81340680804,
-            "unit": "ns",
-            "range": "± 620.7495911824695"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: AOF)",
-            "value": 172839.47579520088,
-            "unit": "ns",
-            "range": "± 1578.412286925994"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: None)",
-            "value": 61665.35888671875,
-            "unit": "ns",
-            "range": "± 593.9847058538104"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: None)",
-            "value": 14570.652262369791,
-            "unit": "ns",
-            "range": "± 173.29975954630433"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: None)",
-            "value": 35094.92492675781,
-            "unit": "ns",
-            "range": "± 279.95557856069365"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: None)",
-            "value": 60700.142822265625,
-            "unit": "ns",
-            "range": "± 348.0813092406986"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: None)",
-            "value": 84004.65932992789,
-            "unit": "ns",
-            "range": "± 514.8313131886321"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: None)",
-            "value": 53079.70057896205,
-            "unit": "ns",
-            "range": "± 603.0717802345217"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: None)",
-            "value": 67513.24157714844,
-            "unit": "ns",
-            "range": "± 334.9331088149533"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: None)",
-            "value": 67314.21160016741,
-            "unit": "ns",
-            "range": "± 393.0569797536641"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: None)",
-            "value": 99960.88397686298,
-            "unit": "ns",
-            "range": "± 348.9582688134094"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: None)",
-            "value": 54739.024135044645,
-            "unit": "ns",
-            "range": "± 649.394145690736"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: None)",
-            "value": 118029.99790736607,
-            "unit": "ns",
-            "range": "± 510.00088430458277"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: None)",
-            "value": 34805.83780924479,
-            "unit": "ns",
-            "range": "± 314.21511699563246"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: None)",
-            "value": 77667.51708984375,
-            "unit": "ns",
-            "range": "± 620.1575135062525"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: None)",
-            "value": 77723.0730329241,
-            "unit": "ns",
-            "range": "± 468.76347468295575"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: None)",
-            "value": 4547.514997209822,
-            "unit": "ns",
-            "range": "± 27.16418009005234"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: None)",
-            "value": 39389.28955078125,
-            "unit": "ns",
-            "range": "± 527.598832714551"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: None)",
-            "value": 190229.76399739584,
-            "unit": "ns",
-            "range": "± 1293.2841078096583"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: None)",
-            "value": 23855.672999790735,
-            "unit": "ns",
-            "range": "± 143.06108364412572"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: None)",
-            "value": 131739.13411458334,
-            "unit": "ns",
-            "range": "± 1614.0522857073418"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: None)",
-            "value": 122287.63834635417,
-            "unit": "ns",
-            "range": "± 1101.266028199088"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: None)",
-            "value": 96670.00569661458,
-            "unit": "ns",
-            "range": "± 1053.2642309038197"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: None)",
-            "value": 29258.623046875,
-            "unit": "ns",
-            "range": "± 195.4707957406343"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: None)",
-            "value": 3301.216536301833,
-            "unit": "ns",
-            "range": "± 22.51964310250662"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: None)",
-            "value": 27226.65841238839,
-            "unit": "ns",
-            "range": "± 244.08156499207664"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: None)",
-            "value": 74939.3083844866,
-            "unit": "ns",
-            "range": "± 675.6740392559224"
-          },
-          {
-            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: None)",
-            "value": 105883.78295898438,
-            "unit": "ns",
-            "range": "± 722.7345722724097"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "badrishc@microsoft.com",
-            "name": "Badrish Chandramouli",
-            "username": "badrishc"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "5cc8f3f50aa57ed694dfda928e4467593e073656",
           "message": "Bump to 2.2.8 (#2363)\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: 4783415c-ee4b-4665-9a4b-2130d7cc8830",
           "timestamp": "2026-11-05T10:59:58-08:00",
@@ -1027757,6 +1027109,654 @@ window.BENCHMARK_DATA = {
             "value": 94758.0712890625,
             "unit": "ns",
             "range": "± 948.6138799973819"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kmontrose@microsoft.com",
+            "name": "kevin-montrose",
+            "username": "kevin-montrose"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "247cfa8e3f47009b0a874659cc1012e62c130612",
+          "message": "Miscellaneous Fixes (#2447)\n\n* add length checks when growing ScratchBuffer from Lua commands; return OoM errors from Lua scripts when we'd overflow\n\n* mark RUNTXP as Dangerous and Custom\n\n* fix command stream desync if ACL or NOSCRIPT rejects command in transaction\n\n* enforce ACLs on RUNTXP - gap there is that the command is passed by id\n\n* account for the round up in overflow checking for ScratchBufferBuilder.TryExpandScratchBufferIfNeeded\n\n* more precise check during transaction abort due to acl fails\n\n* align RUNTXP ACL checks with CustomTxn for the passed command itself\n\n* fix exception message",
+          "timestamp": "2026-12-01T15:02:00-05:00",
+          "tree_id": "92591b59c86d94e03f76233c3cd4149df7d57acb",
+          "url": "https://github.com/microsoft/garnet/commit/247cfa8e3f47009b0a874659cc1012e62c130612"
+        },
+        "date": 1796157659454,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: AAD)",
+            "value": 54878.226318359375,
+            "unit": "ns",
+            "range": "± 376.3635180439595"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: AAD)",
+            "value": 12754.142557779947,
+            "unit": "ns",
+            "range": "± 67.85664239127901"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: AAD)",
+            "value": 29746.47481282552,
+            "unit": "ns",
+            "range": "± 225.9500560378527"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: AAD)",
+            "value": 52648.42529296875,
+            "unit": "ns",
+            "range": "± 283.8279496963363"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: AAD)",
+            "value": 72752.58507361778,
+            "unit": "ns",
+            "range": "± 472.2444922179686"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: AAD)",
+            "value": 45344.98046875,
+            "unit": "ns",
+            "range": "± 488.3818191381301"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: AAD)",
+            "value": 59105.93465169271,
+            "unit": "ns",
+            "range": "± 536.1734117876834"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: AAD)",
+            "value": 58508.13504732572,
+            "unit": "ns",
+            "range": "± 261.2983967988918"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: AAD)",
+            "value": 88525.654296875,
+            "unit": "ns",
+            "range": "± 805.6900689331103"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: AAD)",
+            "value": 49099.815955528844,
+            "unit": "ns",
+            "range": "± 197.91499243067057"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: AAD)",
+            "value": 105350.53362165179,
+            "unit": "ns",
+            "range": "± 647.7800938158454"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: AAD)",
+            "value": 27852.0849609375,
+            "unit": "ns",
+            "range": "± 287.43721845930264"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: AAD)",
+            "value": 67259.71110026042,
+            "unit": "ns",
+            "range": "± 573.8133033735916"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: AAD)",
+            "value": 68501.91388811384,
+            "unit": "ns",
+            "range": "± 632.7135667543303"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: AAD)",
+            "value": 4919.573974609375,
+            "unit": "ns",
+            "range": "± 22.018514783811582"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: AAD)",
+            "value": 32064.761555989582,
+            "unit": "ns",
+            "range": "± 281.9170015170393"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: AAD)",
+            "value": 183781.68294270834,
+            "unit": "ns",
+            "range": "± 1719.5509881278456"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: AAD)",
+            "value": 19960.417762169473,
+            "unit": "ns",
+            "range": "± 58.92645888255304"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: AAD)",
+            "value": 138946.5053013393,
+            "unit": "ns",
+            "range": "± 5959.934150910384"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: AAD)",
+            "value": 133993.7548828125,
+            "unit": "ns",
+            "range": "± 1350.988064078043"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: AAD)",
+            "value": 101545.16514369419,
+            "unit": "ns",
+            "range": "± 572.8558972751891"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: AAD)",
+            "value": 22851.966203962053,
+            "unit": "ns",
+            "range": "± 235.28573942843167"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: AAD)",
+            "value": 3391.5589650472007,
+            "unit": "ns",
+            "range": "± 23.0195471716482"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: AAD)",
+            "value": 21394.84645298549,
+            "unit": "ns",
+            "range": "± 203.70624310006528"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: AAD)",
+            "value": 65669.00634765625,
+            "unit": "ns",
+            "range": "± 396.3045363375388"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: AAD)",
+            "value": 92464.99918619792,
+            "unit": "ns",
+            "range": "± 512.1043696343695"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: ACL)",
+            "value": 53257.2998046875,
+            "unit": "ns",
+            "range": "± 453.3967311013693"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: ACL)",
+            "value": 2686.334909711565,
+            "unit": "ns",
+            "range": "± 19.36083172065877"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: ACL)",
+            "value": 3863.3118765694753,
+            "unit": "ns",
+            "range": "± 21.876334806230705"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: ACL)",
+            "value": 3843.9705912272134,
+            "unit": "ns",
+            "range": "± 29.96445182635368"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: ACL)",
+            "value": 8714.201136997768,
+            "unit": "ns",
+            "range": "± 49.695643049091075"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: ACL)",
+            "value": 8022.885437011719,
+            "unit": "ns",
+            "range": "± 79.1942657613931"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: ACL)",
+            "value": 3836.7906697591147,
+            "unit": "ns",
+            "range": "± 21.413601052981075"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: ACL)",
+            "value": 8142.9201253255205,
+            "unit": "ns",
+            "range": "± 73.89288540368675"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: ACL)",
+            "value": 8826.118876139322,
+            "unit": "ns",
+            "range": "± 56.50239732182156"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: ACL)",
+            "value": 8293.421173095703,
+            "unit": "ns",
+            "range": "± 66.72508838872048"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: ACL)",
+            "value": 29514.891153971355,
+            "unit": "ns",
+            "range": "± 137.25000265094616"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: ACL)",
+            "value": 6896.3592529296875,
+            "unit": "ns",
+            "range": "± 33.14678319135916"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: ACL)",
+            "value": 33393.265787760414,
+            "unit": "ns",
+            "range": "± 253.87336139278042"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: ACL)",
+            "value": 32797.58082798549,
+            "unit": "ns",
+            "range": "± 233.79613227672854"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: ACL)",
+            "value": 4904.831096104213,
+            "unit": "ns",
+            "range": "± 40.949797205219724"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: ACL)",
+            "value": 3770.075352986654,
+            "unit": "ns",
+            "range": "± 17.07774729201766"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: ACL)",
+            "value": 8833.807678222656,
+            "unit": "ns",
+            "range": "± 52.25090753421718"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: ACL)",
+            "value": 3322.5753784179688,
+            "unit": "ns",
+            "range": "± 16.095435172212873"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: ACL)",
+            "value": 36550.809587751115,
+            "unit": "ns",
+            "range": "± 203.14296466071787"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: ACL)",
+            "value": 35938.485514322914,
+            "unit": "ns",
+            "range": "± 321.822752882566"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: ACL)",
+            "value": 37057.784830729164,
+            "unit": "ns",
+            "range": "± 222.3602526372105"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: ACL)",
+            "value": 6184.94758605957,
+            "unit": "ns",
+            "range": "± 27.12839309809135"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: ACL)",
+            "value": 3349.819346836635,
+            "unit": "ns",
+            "range": "± 28.486459019992658"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: ACL)",
+            "value": 3336.591822306315,
+            "unit": "ns",
+            "range": "± 20.73983603200066"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: ACL)",
+            "value": 3784.4367472330728,
+            "unit": "ns",
+            "range": "± 21.990529948398407"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: ACL)",
+            "value": 8865.035298665365,
+            "unit": "ns",
+            "range": "± 83.96681109614623"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: AOF)",
+            "value": 70904.23959585336,
+            "unit": "ns",
+            "range": "± 855.4867669590939"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: AOF)",
+            "value": 12337.671610514322,
+            "unit": "ns",
+            "range": "± 87.03907538374526"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: AOF)",
+            "value": 29615.94746907552,
+            "unit": "ns",
+            "range": "± 185.7431536233875"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: AOF)",
+            "value": 54769.45027669271,
+            "unit": "ns",
+            "range": "± 238.67158852367436"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: AOF)",
+            "value": 87532.90056501116,
+            "unit": "ns",
+            "range": "± 715.8387711882108"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: AOF)",
+            "value": 53063.059779575895,
+            "unit": "ns",
+            "range": "± 572.6022174845167"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: AOF)",
+            "value": 59037.78361002604,
+            "unit": "ns",
+            "range": "± 266.2127585595842"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: AOF)",
+            "value": 59281.688232421875,
+            "unit": "ns",
+            "range": "± 420.1642222872455"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: AOF)",
+            "value": 141959.75748697916,
+            "unit": "ns",
+            "range": "± 1910.2617725925395"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: AOF)",
+            "value": 49376.422526041664,
+            "unit": "ns",
+            "range": "± 321.7432724364246"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: AOF)",
+            "value": 138798.4375,
+            "unit": "ns",
+            "range": "± 1596.6891432815876"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: AOF)",
+            "value": 26635.058186848957,
+            "unit": "ns",
+            "range": "± 212.54998476491318"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: AOF)",
+            "value": 82461.06038411458,
+            "unit": "ns",
+            "range": "± 1004.231296454345"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: AOF)",
+            "value": 83829.72330729167,
+            "unit": "ns",
+            "range": "± 1057.010064638932"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: AOF)",
+            "value": 4949.892730712891,
+            "unit": "ns",
+            "range": "± 30.708806342534217"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: AOF)",
+            "value": 32073.692626953125,
+            "unit": "ns",
+            "range": "± 325.70575964021265"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: AOF)",
+            "value": 216999.08040364584,
+            "unit": "ns",
+            "range": "± 1594.3637410049198"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: AOF)",
+            "value": 20125.567016601562,
+            "unit": "ns",
+            "range": "± 90.56621552022445"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: AOF)",
+            "value": 142399.46940104166,
+            "unit": "ns",
+            "range": "± 1704.3004895337197"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: AOF)",
+            "value": 158980.234375,
+            "unit": "ns",
+            "range": "± 2129.7122632386076"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: AOF)",
+            "value": 117017.41896409255,
+            "unit": "ns",
+            "range": "± 758.9309008249876"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: AOF)",
+            "value": 22642.725423177082,
+            "unit": "ns",
+            "range": "± 167.55499989249958"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: AOF)",
+            "value": 3381.8529510498047,
+            "unit": "ns",
+            "range": "± 21.857441225707802"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: AOF)",
+            "value": 21202.540893554688,
+            "unit": "ns",
+            "range": "± 250.13156053913937"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: AOF)",
+            "value": 64866.353352864586,
+            "unit": "ns",
+            "range": "± 526.5476095267262"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: AOF)",
+            "value": 152217.79296875,
+            "unit": "ns",
+            "range": "± 1556.6397339291302"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZAddRem(Params: None)",
+            "value": 52300.299072265625,
+            "unit": "ns",
+            "range": "± 413.5860584571263"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCard(Params: None)",
+            "value": 12593.777974446615,
+            "unit": "ns",
+            "range": "± 58.603243029486954"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZCount(Params: None)",
+            "value": 29595.76395670573,
+            "unit": "ns",
+            "range": "± 229.65078342066133"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiff(Params: None)",
+            "value": 52906.525065104164,
+            "unit": "ns",
+            "range": "± 238.7695161992376"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZDiffStore(Params: None)",
+            "value": 73428.19417317708,
+            "unit": "ns",
+            "range": "± 358.2023511150142"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZIncrby(Params: None)",
+            "value": 44108.26067243303,
+            "unit": "ns",
+            "range": "± 372.68446186431703"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInter(Params: None)",
+            "value": 59091.68172200521,
+            "unit": "ns",
+            "range": "± 272.3998557469928"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterCard(Params: None)",
+            "value": 58050.77471051897,
+            "unit": "ns",
+            "range": "± 253.78687765045987"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZInterStore(Params: None)",
+            "value": 86180.67301432292,
+            "unit": "ns",
+            "range": "± 728.6953693969501"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZLexCount(Params: None)",
+            "value": 49653.511962890625,
+            "unit": "ns",
+            "range": "± 323.6764434748409"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMPop(Params: None)",
+            "value": 104618.24788411458,
+            "unit": "ns",
+            "range": "± 866.591851970497"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZMScore(Params: None)",
+            "value": 26960.99395751953,
+            "unit": "ns",
+            "range": "± 180.63735996058568"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMax(Params: None)",
+            "value": 68260.55582682292,
+            "unit": "ns",
+            "range": "± 649.0160667084311"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZPopMin(Params: None)",
+            "value": 66683.50132533482,
+            "unit": "ns",
+            "range": "± 171.86022386286677"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRandMember(Params: None)",
+            "value": 4885.319137573242,
+            "unit": "ns",
+            "range": "± 25.943437669930432"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRange(Params: None)",
+            "value": 31938.507080078125,
+            "unit": "ns",
+            "range": "± 249.57958554732357"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRangeStore(Params: None)",
+            "value": 177767.35514322916,
+            "unit": "ns",
+            "range": "± 1150.2750896572174"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRank(Params: None)",
+            "value": 20223.57401529948,
+            "unit": "ns",
+            "range": "± 113.75696280914227"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByLex(Params: None)",
+            "value": 123389.89420572917,
+            "unit": "ns",
+            "range": "± 1518.0747847686134"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByRank(Params: None)",
+            "value": 135106.70735677084,
+            "unit": "ns",
+            "range": "± 1540.586413275447"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRemRangeByScore(Params: None)",
+            "value": 102778.99954659598,
+            "unit": "ns",
+            "range": "± 491.8185715556332"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZRevRank(Params: None)",
+            "value": 23632.64912923177,
+            "unit": "ns",
+            "range": "± 188.23889244266786"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScan(Params: None)",
+            "value": 3399.686508178711,
+            "unit": "ns",
+            "range": "± 30.594700008505757"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZScore(Params: None)",
+            "value": 22429.93876139323,
+            "unit": "ns",
+            "range": "± 189.94601631337125"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnion(Params: None)",
+            "value": 65444.37517438616,
+            "unit": "ns",
+            "range": "± 600.9605093570428"
+          },
+          {
+            "name": "BDN.benchmark.Operations.SortedSetOperations.ZUnionStore(Params: None)",
+            "value": 91460.6787109375,
+            "unit": "ns",
+            "range": "± 614.3729726258711"
           }
         ]
       }
