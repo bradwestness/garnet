@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796155634598,
+  "lastUpdate": 1796155646053,
   "repoUrl": "https://github.com/microsoft/garnet",
   "entries": {
     "Benchmark": [],
@@ -789227,54 +789227,6 @@ window.BENCHMARK_DATA = {
       {
         "commit": {
           "author": {
-            "email": "kmontrose@microsoft.com",
-            "name": "kevin-montrose",
-            "username": "kevin-montrose"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "a76861365c55ca66b76c53ca11b1f766b668e953",
-          "message": "bump to 2.2.7 (#2356)",
-          "timestamp": "2026-11-04T13:40:23-08:00",
-          "tree_id": "266f026de284a96331e45c5b9d2850f635230d3e",
-          "url": "https://github.com/microsoft/garnet/commit/a76861365c55ca66b76c53ca11b1f766b668e953"
-        },
-        "date": 1793828729254,
-        "tool": "benchmarkdotnet",
-        "benches": [
-          {
-            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: AAD)",
-            "value": 2049.2550659179688,
-            "unit": "ns",
-            "range": "± 16.06539158553153"
-          },
-          {
-            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: ACL)",
-            "value": 1738.739751180013,
-            "unit": "ns",
-            "range": "± 22.763889982200674"
-          },
-          {
-            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: AOF)",
-            "value": 1745.6911214192708,
-            "unit": "ns",
-            "range": "± 7.699446207683579"
-          },
-          {
-            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: None)",
-            "value": 1770.36558787028,
-            "unit": "ns",
-            "range": "± 19.870777899541093"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
             "email": "badrishc@microsoft.com",
             "name": "Badrish Chandramouli",
             "username": "badrishc"
@@ -791621,6 +791573,54 @@ window.BENCHMARK_DATA = {
             "value": 1442.7574793497722,
             "unit": "ns",
             "range": "± 8.964981503738102"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kmontrose@microsoft.com",
+            "name": "kevin-montrose",
+            "username": "kevin-montrose"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "247cfa8e3f47009b0a874659cc1012e62c130612",
+          "message": "Miscellaneous Fixes (#2447)\n\n* add length checks when growing ScratchBuffer from Lua commands; return OoM errors from Lua scripts when we'd overflow\n\n* mark RUNTXP as Dangerous and Custom\n\n* fix command stream desync if ACL or NOSCRIPT rejects command in transaction\n\n* enforce ACLs on RUNTXP - gap there is that the command is passed by id\n\n* account for the round up in overflow checking for ScratchBufferBuilder.TryExpandScratchBufferIfNeeded\n\n* more precise check during transaction abort due to acl fails\n\n* align RUNTXP ACL checks with CustomTxn for the passed command itself\n\n* fix exception message",
+          "timestamp": "2026-12-01T15:02:00-05:00",
+          "tree_id": "92591b59c86d94e03f76233c3cd4149df7d57acb",
+          "url": "https://github.com/microsoft/garnet/commit/247cfa8e3f47009b0a874659cc1012e62c130612"
+        },
+        "date": 1796155601935,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: AAD)",
+            "value": 1683.4168570382255,
+            "unit": "ns",
+            "range": "± 48.221734962431434"
+          },
+          {
+            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: ACL)",
+            "value": 1444.3346786499023,
+            "unit": "ns",
+            "range": "± 12.848612480102107"
+          },
+          {
+            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: AOF)",
+            "value": 1489.212023417155,
+            "unit": "ns",
+            "range": "± 10.082775049517698"
+          },
+          {
+            "name": "BDN.benchmark.Operations.BasicOperations.InlinePing(Params: None)",
+            "value": 1496.0253715515137,
+            "unit": "ns",
+            "range": "± 12.158566741903277"
           }
         ]
       }
