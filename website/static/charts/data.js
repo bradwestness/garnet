@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796156028921,
+  "lastUpdate": 1796156042337,
   "repoUrl": "https://github.com/microsoft/garnet",
   "entries": {
     "Benchmark": [],
@@ -833353,174 +833353,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "28ee0541bca19b337146bce4a1fa66d5e435e358",
-          "message": "Scale buffer pool thread cap with live threads; release epoch on throttle (#2359)\n\n- SectorAlignedBufferPool: when more threads than\n  ConcurrencySharding.ExpectedConcurrentThreads use the pool, the\n  per-thread local byte ceiling is re-cut so the live threads' slices sum\n  to at most half the small sub-budget. The re-cut happens at power-of-two\n  thread counts when a thread's shard is created or finalized, and is\n  applied to every live shard; a thread above a lowered ceiling spills\n  down to it at its next Return that reaches it.\n- SectorAlignedBufferPool: the spill paths tolerate a concurrent Free\n  that detaches a local chain or zeroes a shard's counters.\n- DepotStripe.TryPop: returns without locking when the stripe's count,\n  published under the lock, is zero.\n- AllocatorBase.AsyncGetFromDisk: suspends the epoch while waiting for a\n  throttled device.\n- Tests and buffer-pool docs updated.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: 4783415c-ee4b-4665-9a4b-2130d7cc8830",
-          "timestamp": "2026-11-05T10:35:54-08:00",
-          "tree_id": "a3b3ba74d29d609bcb6ff31e78b13e563bd8d5b2",
-          "url": "https://github.com/microsoft/garnet/commit/28ee0541bca19b337146bce4a1fa66d5e435e358"
-        },
-        "date": 1793904506706,
-        "tool": "benchmarkdotnet",
-        "benches": [
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: AAD)",
-            "value": 20817.664998372395,
-            "unit": "ns",
-            "range": "± 259.2300759320464"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: AAD)",
-            "value": 25129.06717936198,
-            "unit": "ns",
-            "range": "± 259.14136184930607"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: AAD)",
-            "value": 26294.619547526043,
-            "unit": "ns",
-            "range": "± 197.68508789635536"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: AAD)",
-            "value": 24019.842325846355,
-            "unit": "ns",
-            "range": "± 164.27328670205392"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: AAD)",
-            "value": 11724.634845440205,
-            "unit": "ns",
-            "range": "± 64.2411422501488"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: AAD)",
-            "value": 23854.21875,
-            "unit": "ns",
-            "range": "± 233.05282119756959"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: ACL)",
-            "value": 20275.541469029016,
-            "unit": "ns",
-            "range": "± 202.6362399137646"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: ACL)",
-            "value": 25555.306067833535,
-            "unit": "ns",
-            "range": "± 372.2149084361478"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: ACL)",
-            "value": 26547.805786132812,
-            "unit": "ns",
-            "range": "± 270.5038318567394"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: ACL)",
-            "value": 24229.77534702846,
-            "unit": "ns",
-            "range": "± 181.29630898072745"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: ACL)",
-            "value": 11019.606454031808,
-            "unit": "ns",
-            "range": "± 150.96268013801117"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: ACL)",
-            "value": 22802.6025390625,
-            "unit": "ns",
-            "range": "± 222.43544426141"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: AOF)",
-            "value": 19678.548959585336,
-            "unit": "ns",
-            "range": "± 136.8927745920318"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: AOF)",
-            "value": 37328.804524739586,
-            "unit": "ns",
-            "range": "± 791.8033837049773"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: AOF)",
-            "value": 35702.04860142299,
-            "unit": "ns",
-            "range": "± 358.9624259189735"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: AOF)",
-            "value": 27096.5131632487,
-            "unit": "ns",
-            "range": "± 1190.6907672577613"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: AOF)",
-            "value": 10486.975642613002,
-            "unit": "ns",
-            "range": "± 62.46809770369484"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: AOF)",
-            "value": 22225.585530598957,
-            "unit": "ns",
-            "range": "± 232.59828979896116"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: None)",
-            "value": 20433.743489583332,
-            "unit": "ns",
-            "range": "± 222.86047744360172"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: None)",
-            "value": 24755.088500976562,
-            "unit": "ns",
-            "range": "± 183.0678895000757"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: None)",
-            "value": 25790.07344563802,
-            "unit": "ns",
-            "range": "± 221.95050189862488"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: None)",
-            "value": 23743.905232747395,
-            "unit": "ns",
-            "range": "± 285.28491902321105"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: None)",
-            "value": 10740.36865234375,
-            "unit": "ns",
-            "range": "± 86.1579801359069"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: None)",
-            "value": 22338.48164876302,
-            "unit": "ns",
-            "range": "± 139.29422742442168"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "badrishc@microsoft.com",
-            "name": "Badrish Chandramouli",
-            "username": "badrishc"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "5cc8f3f50aa57ed694dfda928e4467593e073656",
           "message": "Bump to 2.2.8 (#2363)\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: 4783415c-ee4b-4665-9a4b-2130d7cc8830",
           "timestamp": "2026-11-05T10:59:58-08:00",
@@ -841737,6 +841569,174 @@ window.BENCHMARK_DATA = {
             "value": 22228.358895438058,
             "unit": "ns",
             "range": "± 191.44810871847253"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kmontrose@microsoft.com",
+            "name": "kevin-montrose",
+            "username": "kevin-montrose"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "247cfa8e3f47009b0a874659cc1012e62c130612",
+          "message": "Miscellaneous Fixes (#2447)\n\n* add length checks when growing ScratchBuffer from Lua commands; return OoM errors from Lua scripts when we'd overflow\n\n* mark RUNTXP as Dangerous and Custom\n\n* fix command stream desync if ACL or NOSCRIPT rejects command in transaction\n\n* enforce ACLs on RUNTXP - gap there is that the command is passed by id\n\n* account for the round up in overflow checking for ScratchBufferBuilder.TryExpandScratchBufferIfNeeded\n\n* more precise check during transaction abort due to acl fails\n\n* align RUNTXP ACL checks with CustomTxn for the passed command itself\n\n* fix exception message",
+          "timestamp": "2026-12-01T15:02:00-05:00",
+          "tree_id": "92591b59c86d94e03f76233c3cd4149df7d57acb",
+          "url": "https://github.com/microsoft/garnet/commit/247cfa8e3f47009b0a874659cc1012e62c130612"
+        },
+        "date": 1796156021738,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: AAD)",
+            "value": 18617.84907749721,
+            "unit": "ns",
+            "range": "± 151.10221615495442"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: AAD)",
+            "value": 23077.052001953125,
+            "unit": "ns",
+            "range": "± 163.05172194519304"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: AAD)",
+            "value": 25272.931416829426,
+            "unit": "ns",
+            "range": "± 183.97634446709577"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: AAD)",
+            "value": 23093.753763834637,
+            "unit": "ns",
+            "range": "± 157.9975492024015"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: AAD)",
+            "value": 10940.968322753906,
+            "unit": "ns",
+            "range": "± 122.60848577310932"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: AAD)",
+            "value": 21014.872087751115,
+            "unit": "ns",
+            "range": "± 175.7580231597438"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: ACL)",
+            "value": 18287.662556966145,
+            "unit": "ns",
+            "range": "± 121.87281074576478"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: ACL)",
+            "value": 23779.015096028645,
+            "unit": "ns",
+            "range": "± 187.0160514960908"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: ACL)",
+            "value": 29856.34577824519,
+            "unit": "ns",
+            "range": "± 122.88030824516731"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: ACL)",
+            "value": 24337.279401506697,
+            "unit": "ns",
+            "range": "± 144.2136498951368"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: ACL)",
+            "value": 10525.859578450521,
+            "unit": "ns",
+            "range": "± 81.43018284098885"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: ACL)",
+            "value": 21056.21079664964,
+            "unit": "ns",
+            "range": "± 167.37357581965412"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: AOF)",
+            "value": 18673.95564488002,
+            "unit": "ns",
+            "range": "± 91.33204762806743"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: AOF)",
+            "value": 31913.83526141827,
+            "unit": "ns",
+            "range": "± 190.81927779072115"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: AOF)",
+            "value": 33819.6055094401,
+            "unit": "ns",
+            "range": "± 284.64881705111907"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: AOF)",
+            "value": 23700.91552734375,
+            "unit": "ns",
+            "range": "± 160.08998841296946"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: AOF)",
+            "value": 10611.986083984375,
+            "unit": "ns",
+            "range": "± 95.81117173203351"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: AOF)",
+            "value": 20175.337524414062,
+            "unit": "ns",
+            "range": "± 114.63585502072911"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringReadCommand(Params: None)",
+            "value": 18113.144124348957,
+            "unit": "ns",
+            "range": "± 171.91030574919458"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpRawStringRmwCommand(Params: None)",
+            "value": 22690.338338216145,
+            "unit": "ns",
+            "range": "± 233.08928833361773"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjRmwCommand(Params: None)",
+            "value": 25050.154927571613,
+            "unit": "ns",
+            "range": "± 125.5554451018715"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpObjReadCommand(Params: None)",
+            "value": 24048.543192545574,
+            "unit": "ns",
+            "range": "± 87.85352900333731"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpProc(Params: None)",
+            "value": 10649.237874348959,
+            "unit": "ns",
+            "range": "± 82.85351327468423"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ModuleOperations.ModuleNoOpTxn(Params: None)",
+            "value": 20619.866129557293,
+            "unit": "ns",
+            "range": "± 145.2433240062508"
           }
         ]
       }
