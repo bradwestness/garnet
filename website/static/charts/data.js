@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796175163046,
+  "lastUpdate": 1796175346415,
   "repoUrl": "https://github.com/microsoft/garnet",
   "entries": {
     "Benchmark": [],
@@ -910155,270 +910155,6 @@ window.BENCHMARK_DATA = {
       {
         "commit": {
           "author": {
-            "email": "badrishc@microsoft.com",
-            "name": "Badrish Chandramouli",
-            "username": "badrishc"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "5cc8f3f50aa57ed694dfda928e4467593e073656",
-          "message": "Bump to 2.2.8 (#2363)\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: 4783415c-ee4b-4665-9a4b-2130d7cc8830",
-          "timestamp": "2026-11-05T10:59:58-08:00",
-          "tree_id": "3e55b0c5b8d9b9242780313e82ae6eece72738cf",
-          "url": "https://github.com/microsoft/garnet/commit/5cc8f3f50aa57ed694dfda928e4467593e073656"
-        },
-        "date": 1793906400909,
-        "tool": "benchmarkdotnet",
-        "benches": [
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Managed,Limit)",
-            "value": 39876.1415608724,
-            "unit": "ns",
-            "range": "± 301.321901042042"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Managed,Limit)",
-            "value": 9789.03089250837,
-            "unit": "ns",
-            "range": "± 80.53075478753085"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Managed,Limit)",
-            "value": 8915.264587402344,
-            "unit": "ns",
-            "range": "± 85.02971240765471"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Managed,Limit)",
-            "value": 54677.63105119978,
-            "unit": "ns",
-            "range": "± 356.7726210016048"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Managed,Limit)",
-            "value": 22709.171956380207,
-            "unit": "ns",
-            "range": "± 158.915463970224"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Managed,Limit)",
-            "value": 51967.13684082031,
-            "unit": "ns",
-            "range": "± 444.33272583188545"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Managed,Limit)",
-            "value": 3902473.3173076925,
-            "unit": "ns",
-            "range": "± 22985.94203362818"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Managed,Limit)",
-            "value": 114143.33695392219,
-            "unit": "ns",
-            "range": "± 8629.056460660699"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Managed,None)",
-            "value": 40781.988932291664,
-            "unit": "ns",
-            "range": "± 341.2068844222108"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Managed,None)",
-            "value": 9832.644856770834,
-            "unit": "ns",
-            "range": "± 121.95590326263421"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Managed,None)",
-            "value": 9132.346637432393,
-            "unit": "ns",
-            "range": "± 119.37324935204131"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Managed,None)",
-            "value": 54112.9530843099,
-            "unit": "ns",
-            "range": "± 439.07440524953347"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Managed,None)",
-            "value": 22387.447357177734,
-            "unit": "ns",
-            "range": "± 117.86591969019955"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Managed,None)",
-            "value": 53193.66556803385,
-            "unit": "ns",
-            "range": "± 428.282649013308"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Managed,None)",
-            "value": 4265369.470214844,
-            "unit": "ns",
-            "range": "± 132542.08516054382"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Managed,None)",
-            "value": 115291.15493617106,
-            "unit": "ns",
-            "range": "± 8579.894638286705"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Native,None)",
-            "value": 38273.18074544271,
-            "unit": "ns",
-            "range": "± 333.9392815048663"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Native,None)",
-            "value": 9737.392316545758,
-            "unit": "ns",
-            "range": "± 38.776196352922526"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Native,None)",
-            "value": 8985.43690999349,
-            "unit": "ns",
-            "range": "± 69.46216707867983"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Native,None)",
-            "value": 53459.44301060268,
-            "unit": "ns",
-            "range": "± 287.35781393077696"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Native,None)",
-            "value": 22883.40301513672,
-            "unit": "ns",
-            "range": "± 175.1145306065522"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Native,None)",
-            "value": 52376.051432291664,
-            "unit": "ns",
-            "range": "± 605.1708412873094"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Native,None)",
-            "value": 3283298.6328125,
-            "unit": "ns",
-            "range": "± 19517.489581598966"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Native,None)",
-            "value": 105786.58883231027,
-            "unit": "ns",
-            "range": "± 545.0664290374972"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Tracked,Limit)",
-            "value": 41035.203450520836,
-            "unit": "ns",
-            "range": "± 324.3186993961674"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Tracked,Limit)",
-            "value": 9880.332539876303,
-            "unit": "ns",
-            "range": "± 52.89237721152752"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Tracked,Limit)",
-            "value": 9045.866088867188,
-            "unit": "ns",
-            "range": "± 167.2157158875044"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Tracked,Limit)",
-            "value": 53183.328857421875,
-            "unit": "ns",
-            "range": "± 599.6612412913557"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Tracked,Limit)",
-            "value": 21731.959228515625,
-            "unit": "ns",
-            "range": "± 234.81893047826648"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Tracked,Limit)",
-            "value": 52209.994303385414,
-            "unit": "ns",
-            "range": "± 377.7230369881729"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Tracked,Limit)",
-            "value": 3734094.7135416665,
-            "unit": "ns",
-            "range": "± 46580.694689164855"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Tracked,Limit)",
-            "value": 123880.32414362981,
-            "unit": "ns",
-            "range": "± 1116.5708858922405"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Tracked,None)",
-            "value": 41305.44148763021,
-            "unit": "ns",
-            "range": "± 472.82876353982266"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Tracked,None)",
-            "value": 9800.098876953125,
-            "unit": "ns",
-            "range": "± 108.7757982946032"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Tracked,None)",
-            "value": 9021.239318847656,
-            "unit": "ns",
-            "range": "± 85.21491027329319"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Tracked,None)",
-            "value": 52740.034993489586,
-            "unit": "ns",
-            "range": "± 781.7427365520522"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Tracked,None)",
-            "value": 21559.466756184895,
-            "unit": "ns",
-            "range": "± 275.0737955680263"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Tracked,None)",
-            "value": 52169.241536458336,
-            "unit": "ns",
-            "range": "± 570.7420966369427"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Tracked,None)",
-            "value": 3740008.59375,
-            "unit": "ns",
-            "range": "± 22554.081712880095"
-          },
-          {
-            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Tracked,None)",
-            "value": 123209.29361979167,
-            "unit": "ns",
-            "range": "± 1718.6375498130753"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
             "email": "napoli.tiago96@gmail.com",
             "name": "Tiago Nápoli",
             "username": "tiagonapoli"
@@ -923349,6 +923085,270 @@ window.BENCHMARK_DATA = {
             "value": 159116.36555989584,
             "unit": "ns",
             "range": "± 818.4185786595054"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "badrishc@microsoft.com",
+            "name": "Badrish Chandramouli",
+            "username": "badrishc"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b286f77bad1366398304e82d4d37c976afda4f79",
+          "message": "Refresh dependencies and stabilize Windows Docker builds (#2452)\n\nRefresh the full website Yarn dependency graph and remediate tinypool,\nlaunch-editor, and websocket-driver vulnerabilities. Update compatible\nNuGet patches and CodeQL, and correct Action release version comments.\n\nStart the Windows Docker service explicitly and stop release publishing\non native command failures.\n\nCo-authored-by: Badrish Chandramouli <18355833+badrishc@users.noreply.github.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: bee9b8e2-a3b2-4769-bf09-f82fd33d1bc3",
+          "timestamp": "2026-12-01T17:14:35-08:00",
+          "tree_id": "290d5b45cabf58923767e93e4d4f28d2faeb56c3",
+          "url": "https://github.com/microsoft/garnet/commit/b286f77bad1366398304e82d4d37c976afda4f79"
+        },
+        "date": 1796175333819,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Managed,Limit)",
+            "value": 38737.347819010414,
+            "unit": "ns",
+            "range": "± 214.63571784327536"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Managed,Limit)",
+            "value": 10121.886662074498,
+            "unit": "ns",
+            "range": "± 113.07656740989805"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Managed,Limit)",
+            "value": 9438.372395833334,
+            "unit": "ns",
+            "range": "± 53.678982655774796"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Managed,Limit)",
+            "value": 52136.69215611049,
+            "unit": "ns",
+            "range": "± 592.7209732718602"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Managed,Limit)",
+            "value": 22802.34113420759,
+            "unit": "ns",
+            "range": "± 278.82204248081536"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Managed,Limit)",
+            "value": 56486.15966796875,
+            "unit": "ns",
+            "range": "± 765.6847338680979"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Managed,Limit)",
+            "value": 3934380.7477678573,
+            "unit": "ns",
+            "range": "± 46017.74023586308"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Managed,Limit)",
+            "value": 116287.33557128906,
+            "unit": "ns",
+            "range": "± 11123.900024435057"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Managed,None)",
+            "value": 39329.119873046875,
+            "unit": "ns",
+            "range": "± 268.461508710508"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Managed,None)",
+            "value": 9758.416442871094,
+            "unit": "ns",
+            "range": "± 122.99052175016416"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Managed,None)",
+            "value": 8971.630554199219,
+            "unit": "ns",
+            "range": "± 68.3340062810835"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Managed,None)",
+            "value": 53644.785853794645,
+            "unit": "ns",
+            "range": "± 458.7246264501591"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Managed,None)",
+            "value": 22586.131286621094,
+            "unit": "ns",
+            "range": "± 138.8867437914408"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Managed,None)",
+            "value": 57296.59641810826,
+            "unit": "ns",
+            "range": "± 1617.781972831456"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Managed,None)",
+            "value": 4074572.170608108,
+            "unit": "ns",
+            "range": "± 135377.85444012095"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Managed,None)",
+            "value": 116089.87170410156,
+            "unit": "ns",
+            "range": "± 10155.310494908303"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Native,None)",
+            "value": 41127.694498697914,
+            "unit": "ns",
+            "range": "± 250.6946886484575"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Native,None)",
+            "value": 9792.093331473214,
+            "unit": "ns",
+            "range": "± 53.87048244516121"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Native,None)",
+            "value": 9470.865783691406,
+            "unit": "ns",
+            "range": "± 67.8733272537839"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Native,None)",
+            "value": 54055.698805588945,
+            "unit": "ns",
+            "range": "± 267.04449598619277"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Native,None)",
+            "value": 22741.56232561384,
+            "unit": "ns",
+            "range": "± 141.60071386192837"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Native,None)",
+            "value": 56182.44832356771,
+            "unit": "ns",
+            "range": "± 283.50831028781835"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Native,None)",
+            "value": 3361508.5379464286,
+            "unit": "ns",
+            "range": "± 16463.654383381912"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Native,None)",
+            "value": 106629.57240513393,
+            "unit": "ns",
+            "range": "± 497.51046592995374"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Tracked,Limit)",
+            "value": 39492.347412109375,
+            "unit": "ns",
+            "range": "± 500.76282303555047"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Tracked,Limit)",
+            "value": 9729.158833821615,
+            "unit": "ns",
+            "range": "± 60.76061007867611"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Tracked,Limit)",
+            "value": 9187.134297688803,
+            "unit": "ns",
+            "range": "± 75.23041329598118"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Tracked,Limit)",
+            "value": 52691.34652273996,
+            "unit": "ns",
+            "range": "± 252.04729428389004"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Tracked,Limit)",
+            "value": 21783.694966634113,
+            "unit": "ns",
+            "range": "± 83.98343464598467"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Tracked,Limit)",
+            "value": 57016.67053222656,
+            "unit": "ns",
+            "range": "± 543.3861838758774"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Tracked,Limit)",
+            "value": 3732398.660714286,
+            "unit": "ns",
+            "range": "± 25738.852095892336"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Tracked,Limit)",
+            "value": 120776.40706380208,
+            "unit": "ns",
+            "range": "± 692.9724826590362"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptLoad(Params: Tracked,None)",
+            "value": 40120.668247767855,
+            "unit": "ns",
+            "range": "± 246.3167366102718"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsTrue(Params: Tracked,None)",
+            "value": 10119.469095865885,
+            "unit": "ns",
+            "range": "± 87.8964665312146"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ScriptExistsFalse(Params: Tracked,None)",
+            "value": 8976.451110839844,
+            "unit": "ns",
+            "range": "± 47.47854292977813"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.Eval(Params: Tracked,None)",
+            "value": 52717.93965657552,
+            "unit": "ns",
+            "range": "± 284.85234388193635"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.EvalSha(Params: Tracked,None)",
+            "value": 23355.994059244793,
+            "unit": "ns",
+            "range": "± 235.65486010485446"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.SmallScript(Params: Tracked,None)",
+            "value": 52679.38654972957,
+            "unit": "ns",
+            "range": "± 186.6817076233869"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.LargeScript(Params: Tracked,None)",
+            "value": 3782922.5167410714,
+            "unit": "ns",
+            "range": "± 14708.452431913918"
+          },
+          {
+            "name": "BDN.benchmark.Operations.ScriptOperations.ArrayReturn(Params: Tracked,None)",
+            "value": 121003.62955729167,
+            "unit": "ns",
+            "range": "± 649.210374640524"
           }
         ]
       }
